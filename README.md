@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Allo Inventory Reservation System
 
-## Getting Started
+A full-stack inventory reservation system built using Next.js, Prisma, PostgreSQL, and Supabase.
 
-First, run the development server:
+## Features
+
+- Product inventory management
+- Warehouse stock management
+- Reserve inventory system
+- Release reservation system
+- Available stock calculation
+- Real-time stock updates
+- REST API endpoints
+- Database integration with Prisma
+- Next.js App Router
+
+---
+
+## Tech Stack
+
+- Next.js
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- Supabase
+- Tailwind CSS
+
+---
+
+## API Endpoints
+
+### GET /api/products
+Returns all products with warehouse inventory.
+
+### POST /api/reserve
+Reserve inventory stock.
+
+### POST /api/release
+Release reserved stock.
+
+---
+
+## Inventory Logic
+
+Available Stock = Total Stock - Reserved Stock
+
+When a user reserves inventory:
+- reserved stock increases
+- available stock decreases
+
+When released:
+- reserved stock decreases
+- available stock increases
+
+---
+
+## Run Locally
 
 ```bash
+npm install
+npx prisma migrate dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database Setup
 
-## Learn More
+Add your PostgreSQL connection string inside `.env`
 
-To learn more about Next.js, take a look at the following resources:
+```env
+DATABASE_URL="your_database_url"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future Improvements
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Reservation expiry timer
+- Redis locking
+- Reservation history
+- Payment integration
+- Better UI improvements
